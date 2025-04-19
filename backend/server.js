@@ -1,7 +1,7 @@
 const express = require("express")
 const cors = require("cors")
 const dotenv = require("dotenv")
-const { sequelize } = require("./models")
+const db = require("./config/db") // Use the correct path to your db.js
 
 // Load environment variables
 dotenv.config()
@@ -37,20 +37,13 @@ app.get("/", (req, res) => {
 // Start server
 const PORT = process.env.PORT || 5000
 app.listen(PORT, async () => {
-  console.log(`Server running on port ${PORT}`)
+  console.log(`🚀 Server running on port ${PORT}`)
 
   try {
-    // Sync database
-    await sequelize.authenticate()
-    console.log("Database connection established successfully.")
-
-    // In development, you might want to sync the database
-    // For production, use migrations instead
-    if (process.env.NODE_ENV === "development") {
-      await sequelize.sync({ alter: true })
-      console.log("Database synced")
-    }
+    // Test raw database connection
+    await db.query("SELECT NOW()")
+    console.log("✅ Connected to PostgreSQL database successfully.")
   } catch (error) {
-    console.error("Unable to connect to the database:", error)
+    console.error("❌ Unable to connect to the database:", error)
   }
 })

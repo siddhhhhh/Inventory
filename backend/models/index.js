@@ -1,27 +1,14 @@
-const Sequelize = require("sequelize")
-const sequelize = require("../config/db")
+const db = require("../config/db");
 
-// Import models
-const User = require("./user")
-const Inventory = require("./inventory")
-const Transaction = require("./transaction")
+// Import model functions
+const User = require("./user");
+const Inventory = require("./inventory");
+const Transaction = require("./transaction");
 
-// Initialize models
-const models = {
-  User: User(sequelize, Sequelize),
-  Inventory: Inventory(sequelize, Sequelize),
-  Transaction: Transaction(sequelize, Sequelize),
-}
-
-// Set up associations
-Object.keys(models).forEach((modelName) => {
-  if (models[modelName].associate) {
-    models[modelName].associate(models)
-  }
-})
-
+// Initialize models with raw `db` (pg.Pool)
 module.exports = {
-  sequelize,
-  Sequelize,
-  ...models,
-}
+  db,
+  User,
+  Inventory,
+  Transaction,
+};

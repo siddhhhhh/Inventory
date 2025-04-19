@@ -1,72 +1,29 @@
-const bcrypt = require("bcryptjs")
+const db = require("../config/db");
+const bcrypt = require("bcryptjs");
 
-module.exports = (sequelize, DataTypes) => {
-  const User = sequelize.define(
-    "User",
-    {
-      id: {
-        type: DataTypes.UUID,
-        defaultValue: DataTypes.UUIDV4,
-        primaryKey: true,
-      },
-      name: {
-        type: DataTypes.STRING,
-        allowNull: false,
-      },
-      email: {
-        type: DataTypes.STRING,
-        allowNull: false,
-        unique: true,
-        validate: {
-          isEmail: true,
-        },
-      },
-      password: {
-        type: DataTypes.STRING,
-        allowNull: false,
-      },
-      role: {
-        type: DataTypes.ENUM("admin", "manager", "staff"),
-        defaultValue: "staff",
-      },
-      avatar: {
-        type: DataTypes.STRING,
-        defaultValue: "/avatars/default.png",
-      },
-      lastLogin: {
-        type: DataTypes.DATE,
-      },
-    },
-    {
-      hooks: {
-        beforeCreate: async (user) => {
-          if (user.password) {
-            const salt = await bcrypt.genSalt(10)
-            user.password = await bcrypt.hash(user.password, salt)
-          }
-        },
-        beforeUpdate: async (user) => {
-          if (user.changed("password")) {
-            const salt = await bcrypt.genSalt(10)
-            user.password = await bcrypt.hash(user.password, salt)
-          }
-        },
-      },
-    },
-  )
+const createUser = async ({ name, email, password, role = "staff", avatar = "/avatars/default.png" }) => {
+  const hashedPassword = await bcrypt.hash(password, 10);
+  const query = `
+    INSERT INTO users (id, name, email, password, role, avatar)
+    VALUES (gen_random_uuid(), $1, $2, $3, $4, $5)
+    RETURNING *;
+  `;
+  const values = [name, email, hashedPassword, role, avatar];
+  const result = await db.query(query, values);
+  return result.rows[0];
+};
 
-  // Instance method to check password
-  User.prototype.checkPassword = async function (password) {
-    return await bcrypt.compare(password, this.password)
-  }
+const findUserByEmail = async (email) => {
+  const result = await db.query(`SELECT * FROM users WHERE email = $1`, [email]);
+  return result.rows[0];
+};
 
-  // Associate with other models
-  User.associate = (models) => {
-    User.hasMany(models.Transaction, {
-      foreignKey: "actorId",
-      as: "transactions",
-    })
-  }
+const checkPassword = async (inputPassword, hashedPassword) => {
+  return await bcrypt.compare(inputPassword, hashedPassword);
+};
 
-  return User
-}
+module.exports = {
+  createUser,
+  findUserByEmail,
+  checkPassword,
+};
