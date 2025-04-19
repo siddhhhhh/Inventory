@@ -1,11 +1,10 @@
 const db = require("../config/db");
 
 // Import model functions
-const User = require("./user");
-const Inventory = require("./inventory");
-const Transaction = require("./transaction");
+const User = require("./user")(db);
+const Inventory = require("./inventory")(db);
+const Transaction = require("./transaction")(db);
 
-// Initialize models with raw `db` (pg.Pool)
 module.exports = {
   db,
   User,
