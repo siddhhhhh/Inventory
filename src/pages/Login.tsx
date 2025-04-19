@@ -26,6 +26,13 @@ const Login = () => {
     setPassword(roleCredentials[role as keyof typeof roleCredentials].password)
   }
 
+  // Reset role selection
+  const resetRoleSelection = () => {
+    setSelectedRole(null)
+    setEmail("")
+    setPassword("")
+  }
+
   // Handle theme toggle
   useEffect(() => {
     if (isDarkMode) {
@@ -110,93 +117,41 @@ const Login = () => {
         </div>
       </div>
 
-      <div className="relative flex flex-col items-center justify-center min-h-screen px-4 py-12 z-10">
-        {/* Main content area */}
-        <div className="w-full max-w-4xl flex flex-col items-center">
-          
-          {/* Doraemon Character and Role Selection */}
-          <div className="relative w-full flex justify-center items-end mb-8">
-            {/* Doraemon Character */}
-            <div className="relative mr-4 transform hover:scale-105 transition-transform duration-300">
-              <div className="doraemon-character">
-                {/* Doraemon Head - Blue circle with white face */}
-                <div className="relative w-32 h-32 bg-blue-500 rounded-full border-4 border-white shadow-lg animate-bounce-slow">
-                  {/* White face area */}
-                  <div className="absolute w-24 h-24 bg-white rounded-full top-4 left-4"></div>
-                  
-                  {/* Eyes */}
-                  <div className="absolute top-8 left-8 w-16 flex justify-between">
-                    <div className="w-5 h-6 bg-white rounded-full border-2 border-black">
-                      <div className="w-2 h-2 bg-black rounded-full absolute top-2 right-0.5"></div>
-                    </div>
-                    <div className="w-5 h-6 bg-white rounded-full border-2 border-black">
-                      <div className="w-2 h-2 bg-black rounded-full absolute top-2 right-0.5"></div>
-                    </div>
-                  </div>
-                  
-                  {/* Nose */}
-                  <div className="absolute w-4 h-4 bg-red-500 rounded-full top-16 left-14 border border-black"></div>
-                  
-                  {/* Mouth */}
-                  <div className="absolute w-20 h-px bg-black top-20 left-6 transform rotate-[-5deg]"></div>
-                  <div className="absolute w-0.5 h-6 bg-black top-20 left-16"></div>
-                  
-                  {/* Whiskers */}
-                  <div className="absolute w-12 h-0.5 bg-black top-18 left-0 transform -rotate-12"></div>
-                  <div className="absolute w-12 h-0.5 bg-black top-20 left-0 transform"></div>
-                  <div className="absolute w-12 h-0.5 bg-black top-22 left-0 transform rotate-12"></div>
-                  
-                  <div className="absolute w-12 h-0.5 bg-black top-18 right-0 transform rotate-12"></div>
-                  <div className="absolute w-12 h-0.5 bg-black top-20 right-0 transform"></div>
-                  <div className="absolute w-12 h-0.5 bg-black top-22 right-0 transform -rotate-12"></div>
-                </div>
-                
-                {/* Body */}
-                <div className="w-40 h-24 bg-blue-500 mt-2 rounded-xl border-4 border-white shadow-lg relative">
-                  {/* Bell */}
-                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                    <div className="w-8 h-8 bg-yellow-400 rounded-full border-2 border-yellow-600 shadow-md flex items-center justify-center">
-                      <div className="w-1 h-4 bg-black rounded-full"></div>
-                    </div>
-                    <div className="w-12 h-4 bg-red-500 rounded-full -mt-2 mx-auto border-2 border-white"></div>
-                  </div>
-                  
-                  {/* Pocket */}
-                  <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-16 h-10 bg-white rounded-full border-2 border-gray-300"></div>
-                </div>
-                
-                {/* Arms */}
-                <div className="flex justify-between mt-1">
-                  <div className="w-8 h-16 bg-blue-500 rounded-full border-2 border-white transform -rotate-12"></div>
-                  <div className="w-8 h-16 bg-blue-500 rounded-full border-2 border-white transform rotate-12"></div>
-                </div>
+  {/* Main content area */}
+  <div className="relative flex flex-col items-center justify-center min-h-screen px-4 py-12 z-10">
+        <div className="w-full max-w-md flex flex-col items-center">
+          {/* Doraemon Image */}
+          <div className="absolute top-12 left-0 right-0 flex flex-col items-center mb-4">
+            <img 
+              src="/images/dora.png"  // Use the transparent one here
+              alt="Doraemon Character" 
+              className="w-36 h-36 object-contain drop-shadow-lg animate-bounce mb-4"
+            />
+          </div>
+
+
+          {/* Conditional rendering based on role selection */}
+          {!selectedRole ? (
+            /* Role Selection Box */
+            <div className="w-full bg-white/90 dark:bg-slate-800/90 p-8 rounded-xl shadow-xl backdrop-blur-md border border-white/50 dark:border-slate-700/50 transition-all duration-300">
+              <div className="text-center">
+                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Select Your Role</h2>
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                  Choose your role to continue to the login page
+                </p>
               </div>
-              
-              {/* Speech bubble pointing to Doraemon */}
-              <div className="absolute -top-12 left-20 bg-white rounded-lg p-2 w-40 text-center shadow-lg border border-blue-300">
-                <div className="text-sm font-medium text-blue-600">Select your role!</div>
-                <div className="absolute -bottom-2 left-2 w-4 h-4 bg-white border-b border-r border-blue-300 transform rotate-45"></div>
-              </div>
-            </div>
-            
-            {/* Role Selection Buttons - Horizontal */}
-            <div className="flex space-x-4 items-center">
-              {["Staff", "Manager", "Admin"].map((role) => (
-                <button
-                  key={role}
-                  onClick={() => handleRoleSelect(role)}
-                  className={`
-                    backdrop-blur-md px-6 py-6 rounded-xl shadow-lg transition-all duration-300 transform hover:scale-105 w-32
-                    ${selectedRole === role 
-                      ? 'bg-blue-600 text-white border-2 border-white/50 dark:border-blue-300/50 scale-105 translate-y-2' 
-                      : 'bg-white/40 dark:bg-slate-800/40 text-slate-700 dark:text-white border border-white/30 dark:border-slate-600/50'}
-                  `}
-                >
-                  <div className="flex flex-col items-center space-y-3">
-                    <div className={`${selectedRole === role ? 'bg-white' : 'bg-blue-500'} p-3 rounded-full`}>
+
+              <div className="mt-8 grid grid-cols-3 gap-4">
+                {["Staff", "Manager", "Admin"].map((role) => (
+                  <button
+                    key={role}
+                    onClick={() => handleRoleSelect(role)}
+                    className="flex flex-col items-center justify-center p-4 bg-white dark:bg-slate-700 rounded-lg border border-slate-200 dark:border-slate-600 shadow-md hover:shadow-lg hover:border-blue-400 dark:hover:border-blue-400 transition duration-300"
+                  >
+                    <div className="bg-blue-500 p-3 rounded-full mb-3">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
-                        className={`w-6 h-6 ${selectedRole === role ? 'text-blue-600' : 'text-white'}`}
+                        className="w-6 h-6 text-white"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -213,164 +168,148 @@ const Login = () => {
                         )}
                       </svg>
                     </div>
-                    <span className="text-lg font-semibold">{role}</span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
+                    <span className="text-md font-semibold text-slate-700 dark:text-white">{role}</span>
+                  </button>
+                ))}
+              </div>
 
-          {/* Login Form */}
-          <div className="relative z-10 max-w-md w-full bg-white/90 dark:bg-slate-800/90 p-8 rounded-xl shadow-xl backdrop-blur-md border border-white/50 dark:border-slate-700/50 transition-all duration-300">
-            <div className="text-center">
-              <div className="flex justify-center">
-                <div className="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-full p-3 shadow-md">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="w-8 h-8 text-white"
+              <div className="mt-8 text-xs text-slate-500 dark:text-slate-400 text-center">
+                <p className="font-medium mb-1">Demo Accounts:</p>
+                <p>admin@doraemon.com / password</p>
+                <p>manager@doraemon.com / password</p>
+                <p>staff@doraemon.com / password</p>
+              </div>
+            </div>
+          ) : (
+            /* Login Form */
+            <div className="w-full bg-white/90 dark:bg-slate-800/90 p-8 rounded-xl shadow-xl backdrop-blur-md border border-white/50 dark:border-slate-700/50 transition-all duration-300 mt-16">
+              <div className="text-center">
+                <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
+                  Sign in as {selectedRole}
+                </h2>
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                  Enter your credentials to continue
+                </p>
+              </div>
+
+              <form className="mt-4 space-y-6" onSubmit={handleSubmit}>
+                <div className="space-y-4">
+                  <div className="group">
+                    <label htmlFor="email" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                      Email address
+                    </label>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
+                        </svg>
+                      </div>
+                      <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="block w-full pl-10 pr-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-slate-700 dark:text-white transition-all duration-300"
+                        placeholder="email@example.com"
+                      />
+                    </div>
+                  </div>
+                  
+                  <div className="group">
+                    <label htmlFor="password" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+                      Password
+                    </label>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                      </div>
+                      <input
+                        id="password"
+                        name="password"
+                        type="password"
+                        autoComplete="current-password"
+                        required
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        className="block w-full pl-10 pr-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-slate-700 dark:text-white transition-all duration-300"
+                        placeholder="••••••••"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center">
+                    <input
+                      id="remember-me"
+                      name="remember-me"
+                      type="checkbox"
+                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-slate-300 rounded"
+                    />
+                    <label htmlFor="remember-me" className="ml-2 block text-sm text-slate-700 dark:text-slate-300">
+                      Remember me
+                    </label>
+                  </div>
+
+                  <div className="text-sm">
+                    <a href="#" className="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 transition-colors duration-300">
+                      Forgot password?
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex space-x-4">
+                  <button
+                    type="button"
+                    onClick={resetRoleSelection}
+                    className="flex-1 py-2.5 px-4 border border-slate-300 dark:border-slate-600 rounded-lg shadow-sm text-sm font-medium text-slate-700 dark:text-white bg-white dark:bg-slate-700 hover:bg-slate-50 dark:hover:bg-slate-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-300"
                   >
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M8 14s1.5 2 4 2 4-2 4-2" />
-                    <line x1="9" y1="9" x2="9.01" y2="9" />
-                    <line x1="15" y1="9" x2="15.01" y2="9" />
-                  </svg>
+                    Back
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="flex-1 flex justify-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
+                  >
+                    {loading ? (
+                      <>
+                        <svg
+                          className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                        >
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                          <path
+                            className="opacity-75"
+                            fill="currentColor"
+                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                          ></path>
+                        </svg>
+                        Signing in...
+                      </>
+                    ) : (
+                      "Sign in"
+                    )}
+                  </button>
                 </div>
+              </form>
+
+              <div className="text-center mt-6">
+                <p className="text-sm text-slate-600 dark:text-slate-400">
+                  Don't have an account?{" "}
+                  <Link to="/register" className="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 transition-colors duration-300">
+                    Sign up
+                  </Link>
+                </p>
               </div>
-              <h2 className="mt-6 text-3xl font-bold text-slate-900 dark:text-white">Welcome Back</h2>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                {selectedRole 
-                  ? `Sign in as ${selectedRole}` 
-                  : "Please select a role above or sign in directly"}
-              </p>
             </div>
-
-            <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-              <div className="space-y-4">
-                <div className="group">
-                  <label htmlFor="email" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-                    Email address
-                  </label>
-                  <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
-                      </svg>
-                    </div>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="block w-full pl-10 pr-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-slate-700 dark:text-white transition-all duration-300"
-                      placeholder="email@example.com"
-                    />
-                  </div>
-                </div>
-                
-                <div className="group">
-                  <label htmlFor="password" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
-                    Password
-                  </label>
-                  <div className="relative">
-                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                      </svg>
-                    </div>
-                    <input
-                      id="password"
-                      name="password"
-                      type="password"
-                      autoComplete="current-password"
-                      required
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      className="block w-full pl-10 pr-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-slate-700 dark:text-white transition-all duration-300"
-                      placeholder="••••••••"
-                    />
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between">
-                <div className="flex items-center">
-                  <input
-                    id="remember-me"
-                    name="remember-me"
-                    type="checkbox"
-                    className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-slate-300 rounded"
-                  />
-                  <label htmlFor="remember-me" className="ml-2 block text-sm text-slate-700 dark:text-slate-300">
-                    Remember me
-                  </label>
-                </div>
-
-                <div className="text-sm">
-                  <a href="#" className="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 transition-colors duration-300">
-                    Forgot password?
-                  </a>
-                </div>
-              </div>
-
-              <div>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
-                >
-                  {loading ? (
-                    <>
-                      <svg
-                        className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
-                        xmlns="http://www.w3.org/2000/svg"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                      >
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                        <path
-                          className="opacity-75"
-                          fill="currentColor"
-                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                        ></path>
-                      </svg>
-                      Signing in...
-                    </>
-                  ) : (
-                    "Sign in"
-                  )}
-                </button>
-              </div>
-            </form>
-
-            <div className="text-center mt-6">
-              <p className="text-sm text-slate-600 dark:text-slate-400">
-                Don't have an account?{" "}
-                <Link to="/register" className="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 transition-colors duration-300">
-                  Sign up
-                </Link>
-              </p>
-            </div>
-
-            {!selectedRole && (
-              <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-700">
-                <div className="text-xs text-slate-500 dark:text-slate-400 text-center">
-                  <p className="font-medium mb-1">Demo Accounts (Click role buttons above to autofill):</p>
-                  <p>admin@doraemon.com / password</p>
-                  <p>manager@doraemon.com / password</p>
-                  <p>staff@doraemon.com / password</p>
-                </div>
-              </div>
-            )}
-          </div>
+          )}
         </div>
       </div>
     </div>
